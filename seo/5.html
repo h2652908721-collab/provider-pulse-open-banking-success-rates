@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Banking integration reliability monitoring — ProviderPulse</title>
+<meta name="description" content="You finally got your Open Banking integration live, the data is flowing, and everything looks fine — until it quietly isn't. A CDR data hold">
+<meta property="og:type" content="article"><meta property="og:title" content="Open Banking integration reliability monitoring — ProviderPulse">
+<style>
+:root{--ink:#0d1b2a;--bg:#f5f8fb;--card:#fff;--teal:#0b7d73;--muted:#5a6b7b;--line:#e3eaf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;color:var(--ink);
+background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-size:.9rem;margin-bottom:20px}
+h1{font-size:clamp(1.5rem,1.2rem+2vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+.intro{font-size:1.08rem;color:#26323f;margin-bottom:8px}
+h2{font-size:1.15rem;margin:26px 0 6px;letter-spacing:-.01em}
+p{margin-bottom:6px;color:#2c3a47}
+.takeaway{background:#e3f4f1;border-left:3px solid var(--teal);border-radius:10px;
+padding:16px 18px;margin:28px 0;font-weight:600}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#0e9488,#0b7d73);
+color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:24px 0}
+.disc{background:#fff8ec;border:1px solid #f4e3c1;color:#7a5c1e;border-radius:10px;
+padding:12px 14px;font-size:.82rem;line-height:1.6;margin-top:24px}
+footer{color:#8a98a6;font-size:.78rem;margin-top:20px;text-align:center}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to ProviderPulse</a>
+<h1>Open Banking integration reliability monitoring</h1>
+<p class="intro">You finally got your Open Banking integration live, the data is flowing, and everything looks fine — until it quietly isn't. A CDR data holder goes into maintenance mode, a token refresh silently fails, or a consent expires and nobody notices until a customer calls angry. Reliability monitoring for Open Banking connections is the unglamorous work that separates integrations that actually hold up from ones that embarrass you at the worst moment.</p>
+<h2>Consent and token lifecycle are your first blind spot</h2><p>Open Banking consents have expiry windows, and refresh tokens can be revoked by the customer, the data holder, or a policy change you had no warning about. If you are not actively checking whether your active consents are still valid and whether token refreshes are succeeding, you will only find out when a downstream job throws a null. Build a lightweight scheduled job that probes consent status and logs any that have gone stale or errored — do not wait for the user to report it.</p><h2>Data holder availability is not your responsibility, but your problem</h2><p>Each accredited data holder has its own uptime record, maintenance windows, and failure modes. Some are rock solid; others go down more than you would expect. Keep a per-institution availability log so you can see patterns — if one bank is failing 20 percent of calls every Sunday morning, that is a signal to add retry logic specifically for that endpoint, not a reason to assume your own code is broken. Check the official CDR participant registry and your accreditor for any published status feeds.</p><h2>Distinguish noisy failures from silent ones</h2><p>A 500 error is easy to catch. The dangerous failures are the ones that return a 200 with an empty payload, a truncated account list, or stale data from a cache that was never invalidated. Write assertions against the shape and freshness of what comes back, not just the HTTP status code. If an account balance field that is normally populated comes back null, that should fire an alert just like a timeout would.</p><h2>Build a canary account for end-to-end smoke testing</h2><p>The most reliable way to know your integration is actually working is to run a real consent flow against a real test account on a schedule. Many accredited test environments allow this; check with your accreditor or technical provider for what is available and permitted. A synthetic transaction that walks the full auth-and-fetch path every hour will catch certificate issues, endpoint changes, and library breakage long before your real users do.</p><h2>Alert thresholds need to match your actual error baseline</h2><p>If you set alerts too tight on a new integration you will be flooded with noise from normal data holder hiccups. Spend the first few weeks logging everything without alerting, establish what 「normal bad」 looks like for each institution, and then set your thresholds above that baseline. The goal is to catch degradation, not to page yourself every time one bank has a slow afternoon.</p>
+<div class="takeaway">👉 Pick the one failure mode that would hurt your users the most right now — silent consent expiry, a specific data holder going down, or empty payload responses — and instrument just that this week before trying to monitor everything at once.</div>
+<a class="cta" href="../index.html#join">Get the full checklist + early access →</a>
+<div class="disc">⚠️ General reference based on public information — not professional advice. Always verify specifics with official sources or a qualified professional.</div>
+<footer>© ProviderPulse</footer>
+</div></body></html>

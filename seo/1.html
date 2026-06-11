@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrueLayer connection reliability 2024 real data — ProviderPulse</title>
+<meta name="description" content="If you use accounting software or a budgeting app that pulls bank data automatically, you have probably hit that moment where the feed just ">
+<meta property="og:type" content="article"><meta property="og:title" content="TrueLayer connection reliability 2024 real data — ProviderPulse">
+<style>
+:root{--ink:#0d1b2a;--bg:#f5f8fb;--card:#fff;--teal:#0b7d73;--muted:#5a6b7b;--line:#e3eaf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;color:var(--ink);
+background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-size:.9rem;margin-bottom:20px}
+h1{font-size:clamp(1.5rem,1.2rem+2vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+.intro{font-size:1.08rem;color:#26323f;margin-bottom:8px}
+h2{font-size:1.15rem;margin:26px 0 6px;letter-spacing:-.01em}
+p{margin-bottom:6px;color:#2c3a47}
+.takeaway{background:#e3f4f1;border-left:3px solid var(--teal);border-radius:10px;
+padding:16px 18px;margin:28px 0;font-weight:600}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#0e9488,#0b7d73);
+color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:24px 0}
+.disc{background:#fff8ec;border:1px solid #f4e3c1;color:#7a5c1e;border-radius:10px;
+padding:12px 14px;font-size:.82rem;line-height:1.6;margin-top:24px}
+footer{color:#8a98a6;font-size:.78rem;margin-top:20px;text-align:center}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to ProviderPulse</a>
+<h1>TrueLayer connection reliability 2024 real data</h1>
+<p class="intro">If you use accounting software or a budgeting app that pulls bank data automatically, you have probably hit that moment where the feed just stops working and nobody tells you why. TrueLayer is one of the open banking middleware providers sitting between your bank and the app you use, and its reliability in practice is something people rarely talk about honestly. This is not a press release. It is a collection of patterns that actually come up.</p>
+<h2>How the connection actually works</h2><p>TrueLayer does not have a direct pipeline into your bank. It relies on the bank exposing an open banking API, and each Australian bank implements that API differently, with different uptime commitments and maintenance windows. When your feed breaks, the problem could be at TrueLayer, at the bank, or somewhere in between. The app you use is usually the last to know.</p><h2>When connections drop and why</h2><p>The most common pattern people report is silent disconnection, where the feed stops refreshing but the app shows no error for days. This often happens after a bank does a backend update or rotates its OAuth tokens. Re-authorising the connection from inside your app usually fixes it, but you have to notice it broke first. Setting a habit of checking your last-sync timestamp once a week saves a lot of pain.</p><h2>Not all banks behave the same</h2><p>Some banks have more mature open banking implementations than others, and that gap shows up in real-world reliability. The larger the institution, generally the more stable the feed, but that is not guaranteed. If your particular bank connection keeps dropping every few weeks, it is worth checking whether other users of the same app have the same complaint before assuming it is your setup.</p><h2>What to do when it breaks</h2><p>First, re-authorise the connection through your app settings, as that resolves the majority of issues. If it keeps failing, check whether the bank itself is having an outage. If neither fixes it, contact the app support team rather than TrueLayer directly, since TrueLayer operates B2B and most end users cannot reach their support. Keep a manual export habit as a backup, especially around tax time.</p><h2>Realistic expectations going in</h2><p>Open banking connections in Australia are genuinely useful but not as 「set and forget」 as the marketing suggests. Occasional re-authorisation is normal, not a sign something is badly broken. For anything where accuracy really matters, like BAS preparation or loan applications, always verify the pulled data against your actual bank statements. Treat the feed as a convenience layer, not a source of truth.</p>
+<div class="takeaway">👉 Add a five-minute weekly check of your last-sync date to your routine, and keep manual CSV exports as a backup before any deadline that matters.</div>
+<a class="cta" href="../index.html#join">Get the full checklist + early access →</a>
+<div class="disc">⚠️ General reference based on public information — not professional advice. Always verify specifics with official sources or a qualified professional.</div>
+<footer>© ProviderPulse</footer>
+</div></body></html>

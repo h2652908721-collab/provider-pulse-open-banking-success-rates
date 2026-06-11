@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Banking API downtime alerts and tracking — ProviderPulse</title>
+<meta name="description" content="If you rely on Open Banking to connect your bank accounts to budgeting apps, mortgage brokers, or fintech tools, you have probably hit that ">
+<meta property="og:type" content="article"><meta property="og:title" content="Open Banking API downtime alerts and tracking — ProviderPulse">
+<style>
+:root{--ink:#0d1b2a;--bg:#f5f8fb;--card:#fff;--teal:#0b7d73;--muted:#5a6b7b;--line:#e3eaf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;color:var(--ink);
+background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-size:.9rem;margin-bottom:20px}
+h1{font-size:clamp(1.5rem,1.2rem+2vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+.intro{font-size:1.08rem;color:#26323f;margin-bottom:8px}
+h2{font-size:1.15rem;margin:26px 0 6px;letter-spacing:-.01em}
+p{margin-bottom:6px;color:#2c3a47}
+.takeaway{background:#e3f4f1;border-left:3px solid var(--teal);border-radius:10px;
+padding:16px 18px;margin:28px 0;font-weight:600}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#0e9488,#0b7d73);
+color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:24px 0}
+.disc{background:#fff8ec;border:1px solid #f4e3c1;color:#7a5c1e;border-radius:10px;
+padding:12px 14px;font-size:.82rem;line-height:1.6;margin-top:24px}
+footer{color:#8a98a6;font-size:.78rem;margin-top:20px;text-align:center}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to ProviderPulse</a>
+<h1>Open Banking API downtime alerts and tracking</h1>
+<p class="intro">If you rely on Open Banking to connect your bank accounts to budgeting apps, mortgage brokers, or fintech tools, you have probably hit that moment where the data just stops refreshing and you have no idea whether the problem is your app, your bank, or something deeper in the infrastructure. That gap between 「something is broken」 and knowing who to blame and when it will be fixed is genuinely frustrating — and it can matter a lot if a loan application or a time-sensitive payment is sitting in the middle of it.</p>
+<h2>What Open Banking API downtime actually means</h2><p>Open Banking works by letting accredited third-party apps pull your transaction data directly from your bank via an API. When that API goes down, the app cannot fetch fresh data — your balances freeze, loan applications stall, and anything depending on live figures just stops. The tricky part is that the API can fail completely independently of your bank's main website, so you can log into internet banking just fine while the CDR endpoint is silently broken.</p><h2>Where to check if something is down</h2><p>Most major Australian banks publish a status page or incident log specifically for their Consumer Data Right endpoints. Searching your bank name plus 「CDR status」 or 「API status page」 is a good starting point. The Data Standards Body and the ACCC both publish official information about the CDR ecosystem — check the official CDR register for accreditation details and contact points. When in doubt, message your data recipient (the app or broker) first; they usually hear about outages faster than individual users do.</p><h2>Setting up alerts without losing your mind</h2><p>Most professional status pages let you subscribe to email or SMS updates for specific services — look for a 「Subscribe to updates」 link on your bank's status page. Third-party monitoring tools let you point a monitor at a public endpoint and ping you when response times spike or the service drops. If your fintech app or broker has their own status page or support channel, subscribe there too, because they often catch CDR issues before you notice anything is wrong.</p><h2>What to do when an outage hits</h2><p>First, confirm it is actually a CDR or API issue and not just your own connection or the app front end — check both the bank status page and the app status page at the same time. If a loan application or time-sensitive decision is stuck, call the broker or lender directly; most are well aware that CDR outages happen and can temporarily work around them using manual documents. Keep a screenshot of any error messages with timestamps, because that paper trail helps if you need to escalate later.</p><h2>Who is accountable when things go wrong</h2><p>Under the Consumer Data Right framework, data holders have obligations around availability and incident disclosure, but the specific uptime requirements and any remedies available to you are governed by the official CDR rules and standards — check those directly or speak to a licensed CDR representative for what actually applies to your situation. If an outage caused you a measurable financial loss, document everything carefully and raise it formally with the data holder first, then with the Australian Financial Complaints Authority if you are not satisfied with the response.</p>
+<div class="takeaway">👉 Bookmark your bank's CDR status page right now, subscribe to their incident alerts, and save your broker's direct phone number — so the next outage is a minor inconvenience rather than a full-blown crisis.</div>
+<a class="cta" href="../index.html#join">Get the full checklist + early access →</a>
+<div class="disc">⚠️ General reference based on public information — not professional advice. Always verify specifics with official sources or a qualified professional.</div>
+<footer>© ProviderPulse</footer>
+</div></body></html>

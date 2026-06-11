@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nordigen vs Yapily actual success rates UK — ProviderPulse</title>
+<meta name="description" content="If you are building anything that touches open banking in the UK — whether it is a fintech MVP, a personal finance app, or an internal tool ">
+<meta property="og:type" content="article"><meta property="og:title" content="Nordigen vs Yapily actual success rates UK — ProviderPulse">
+<style>
+:root{--ink:#0d1b2a;--bg:#f5f8fb;--card:#fff;--teal:#0b7d73;--muted:#5a6b7b;--line:#e3eaf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;color:var(--ink);
+background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-size:.9rem;margin-bottom:20px}
+h1{font-size:clamp(1.5rem,1.2rem+2vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+.intro{font-size:1.08rem;color:#26323f;margin-bottom:8px}
+h2{font-size:1.15rem;margin:26px 0 6px;letter-spacing:-.01em}
+p{margin-bottom:6px;color:#2c3a47}
+.takeaway{background:#e3f4f1;border-left:3px solid var(--teal);border-radius:10px;
+padding:16px 18px;margin:28px 0;font-weight:600}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#0e9488,#0b7d73);
+color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:24px 0}
+.disc{background:#fff8ec;border:1px solid #f4e3c1;color:#7a5c1e;border-radius:10px;
+padding:12px 14px;font-size:.82rem;line-height:1.6;margin-top:24px}
+footer{color:#8a98a6;font-size:.78rem;margin-top:20px;text-align:center}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to ProviderPulse</a>
+<h1>Nordigen vs Yapily actual success rates UK</h1>
+<p class="intro">If you are building anything that touches open banking in the UK — whether it is a fintech MVP, a personal finance app, or an internal tool that needs bank data — you have probably landed on Nordigen (now GoCardless Bank Account Data) and Yapily as your two main contenders. The question everyone asks in Slack channels and Reddit threads is: which one actually works when it matters? Not in the sales deck, but in production, with real UK banks, real users, and real error rates. This is not a sponsored comparison — just a breakdown of what actually comes up when builders talk honestly about their experience.</p>
+<h2>What 「success rate」 actually means</h2><p>Before comparing the two, worth being clear: 「success rate」 is not one number. It covers consent initiation (does the redirect work?), authentication completion (does the user get through the bank's own flow?), and data retrieval (does the API actually return transactions after all that?). A provider can look great on paper but fall apart at the data-fetch step. When someone claims one platform has better success rates, ask them which step they are measuring — the answer changes the whole picture.</p><h2>Nordigen: free tier, solid on big banks, patchy elsewhere</h2><p>Nordigen's free tier made it the default starting point for builders watching their budget. Coverage for the major UK banks — Barclays, HSBC, Lloyds, NatWest, Monzo, Starling — is generally solid, with consent flows that have been polished over many iterations. Where it gets messier is smaller building societies, credit unions, and some challenger banks. Consents also expire and need refreshing, which can frustrate users who do not expect to re-authenticate. Check the official Nordigen documentation and their GitHub issues for the current status of any specific institution before committing.</p><h2>Yapily: smoother UX, pricing climbs fast</h2><p>Yapily tends to get credit for a more consistent user-facing flow and arguably better handling of edge cases during authentication. Some teams report fewer mid-flow drop-offs compared to Nordigen, though this varies a lot by bank and by season — banks sometimes push updates that temporarily break third-party flows for everyone equally. The trade-off is cost: Yapily's pricing moves up quickly once you are past their lower tiers. Get current rates directly from their team rather than relying on anything quoted in a forum post, as pricing structures change.</p><h2>Where both struggle: the bank is the real bottleneck</h2><p>Here is the honest truth neither provider will lead with: a large share of failures come from the banks themselves, not the aggregator. Banks update their Strong Customer Authentication flows, redesign their mobile apps, or throttle third-party access — and every aggregator gets hit equally when that happens. If a major bank pushes a bad update on a Friday afternoon, your success rate drops regardless of which provider you chose. Monitor your own error logs and segment failures by institution before concluding one provider is worse than the other.</p><h2>How to actually decide between them</h2><p>Run a real pilot with your actual target banks and a small cohort of real users — synthetic tests miss a lot of real-world friction. Check community channels like GitHub issues and developer forums for recent reports on the specific banks you need. If you are pre-revenue or early stage, start with Nordigen for the cost headroom and revisit when you have real volume data. If enterprise-grade SLAs and fast support response times matter from day one, factor that into your Yapily conversation. Either way, treat official documentation and your own telemetry as the source of truth, not benchmarks from someone else's use case.</p>
+<div class="takeaway">👉 Pick your top three target banks, open test accounts, run both providers through a real consent-to-data flow in staging, and let your own error logs — not marketing claims — make the final call for you.</div>
+<a class="cta" href="../index.html#join">Get the full checklist + early access →</a>
+<div class="disc">⚠️ General reference based on public information — not professional advice. Always verify specifics with official sources or a qualified professional.</div>
+<footer>© ProviderPulse</footer>
+</div></body></html>
